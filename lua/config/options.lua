@@ -1,0 +1,10 @@
+vim.opt.winborder = "single"
+vim.opt.cmdheight = 2
+vim.opt.scrolloff = 8
+vim.opt.sidescrolloff = 8
+vim.opt.wrap = true
+vim.opt.linebreak = true
+vim.opt.breakindent = true
+vim.opt.timeoutlen = 300
+vim.opt.swapfile = false
+vim.opt.backup = false
