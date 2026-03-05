@@ -16,7 +16,7 @@ return {
     "stevearc/conform.nvim",
     opts = {
       formatters_by_ft = {
-        python = { "ruff_format", "ruff_fix", "ruff_organize_imports" },
+        python = { "ruff_format", "ruff_fix", "ruff_organize_imports", "docformatter" },
         lua = { "stylua" },
         yaml = { "prettier" },
         json = { "prettier" },
@@ -27,24 +27,75 @@ return {
     },
   },
   {
-    "mason-org/mason.nvim",
+    "nvim-treesitter/nvim-treesitter",
     opts = {
-      ensure_installed = { "basedpyright" },
+      ensure_installed = {
+        "bash",
+        "html",
+        "javascript",
+        "json",
+        "lua",
+        "markdown",
+        "markdown_inline",
+        "python",
+        "query",
+        "regex",
+        "tsx",
+        "typescript",
+        "vim",
+        "yaml",
+      },
+    },
+  },
+  {
+    "WhoIsSethDaniel/mason-tool-installer.nvim",
+    lazy = false,
+    opts = {
+      ensure_installed = {
+        "marksman",
+        "jqls",
+        "cssls",
+        "taplo",
+        "basedpyright",
+        "html",
+        "eslint_d",
+        "prettier",
+        "fixjson",
+        "jq",
+        "ruff",
+        "yamlfmt",
+        "markdownlint",
+        "stylua",
+        "terraformls",
+        "docformatter",
+      },
     },
   },
   {
     "neovim/nvim-lspconfig",
+    ---@class PluginLspOpts
     opts = {
+      ---@type lspconfig.options
       servers = {
+        stylua = {},
+        html = {},
+        cssls = {},
+        jsonls = {},
         basedpyright = {
           settings = {
+            python = {
+              ignore = { "*" },
+            },
             basedpyright = {
-              disableOrganizeImports = true,
               analysis = {
+                inlayHints = {
+                  callArgumentNames = true,
+                },
                 autoSearchPaths = true,
-                diagnosticMode = "openFilesOnly",
-                typeCheckingMode = "standard",
+                typeCheckingMode = "basic",
                 useLibraryCodeForTypes = false,
+                allowedUntypedLibraries = true,
+                diagnosticMode = "openFilesOnly",
                 diagnosticSeverityOverrides = {
                   reportGeneralTypeIssues = false,
                   reportOptionalMemberAccess = false,
